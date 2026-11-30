@@ -561,3 +561,25 @@ const air=TM.top_air.filter(x=>!/^(06|24|01|1211)/.test(x.cc)).slice(0,12),am=Ma
 const clean=d=>d.replace(/ (?:n\.e\.s\.|nes)\b/g,"").replace(/"([^"]+)"/g,"").replace(/\s+/g," ").trim();
 document.getElementById("tair").innerHTML=air.map(x=>'<div class="sbar"><span class="sn">'+(CN[x.cc]||clean(x.d))+'</span><div class="st"><i class="sg" style="width:'+(x.air_t/am*100)+'%;background:#B23B26"></i></div><b>'+nf.format(x.air_t)+' t<small style="color:#B23B26">'+pc(x.air_share)+' of it flown</small></b></div>').join("");
 })();
+
+/* Wales in the world: food and drink trade (HMRC regional trade statistics) */
+(function(){if(typeof WT==="undefined")return;const Y=WT.years,L=Y[Y.length-1],Pv=Y[Y.length-2],F0=Y[0],E=WT.by_year.exp,I=WT.by_year.imp;
+const m=v=>"£"+(v>=1000?(v/1000).toFixed(2)+" billion":Math.round(v)+" million"),pc=v=>Math.round(v*100)+"%";
+const ch=(a,b)=>Math.round((a-b)/b*100);
+document.getElementById("wtfacts").innerHTML='<div><b>'+m(E[L])+'</b><span>of food and drink exported by Welsh businesses in '+L+', up '+ch(E[L],E[Pv])+'% on '+Pv+' and '+ch(E[L],E[F0])+'% on '+F0+'</span></div><div><b>'+m(I[L])+'</b><span>imported in '+L+', so Wales\'s food and drink trade is roughly in balance</span></div><div><b>'+pc(WT.eu_share.exp)+'</b><span>of exports go to the EU, led by Ireland, France and Belgium</span></div><div><b>'+pc(WT.risk.water)+'</b><span>of Wales\'s food and drink imports come from water-stressed countries, and '+pc(WT.risk.drought)+' from drought-risk countries</span></div>';
+const NS="http://www.w3.org/2000/svg",sv=document.getElementById("wtline"),W=520,H=260,ml=54,mr=14,mt=14,mb=30,mx=Math.max(...Y.map(y=>Math.max(E[y],I[y])))*1.08;
+const X=i=>ml+i*(W-ml-mr)/(Y.length-1),Yp=v=>H-mb-v/mx*(H-mt-mb);let g="";
+[0,250,500,750,1000].filter(v=>v<mx).forEach(v=>g+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Yp(v)+'" y2="'+Yp(v)+'" stroke="var(--rule)"/><text x="'+(ml-6)+'" y="'+(Yp(v)+4)+'" text-anchor="end" font-size="11" fill="var(--ink3)">£'+v+'m</text>');
+Y.forEach((y,i)=>g+='<text x="'+X(i)+'" y="'+(H-10)+'" text-anchor="middle" font-size="11" fill="var(--ink3)">'+y+'</text>');
+[["exp","#B23B26",E],["imp","#2F78A8",I]].forEach(([k,c,S])=>{g+='<polyline fill="none" stroke="'+c+'" stroke-width="3" stroke-linejoin="round" points="'+Y.map((y,i)=>X(i)+","+Yp(S[y])).join(" ")+'"/>';Y.forEach((y,i)=>g+='<circle cx="'+X(i)+'" cy="'+Yp(S[y])+'" r="3.5" fill="'+c+'"><title>'+(k==="exp"?"Exports":"Imports")+' '+y+': £'+Math.round(S[y])+'m</title></circle>');
+g+='<text x="'+(X(Y.length-1)-10)+'" y="'+(Yp(S[L])+(S[L]<(k==="exp"?I[L]:E[L])?20:-10))+'" text-anchor="end" font-size="12" font-weight="600" fill="'+c+'" paint-order="stroke" stroke="#fff" stroke-width="3">£'+Math.round(S[L])+'m</text>'});
+sv.innerHTML=g;document.getElementById("wtlleg").innerHTML='<i style="background:#B23B26"></i>Exports <i style="background:#2F78A8"></i>Imports';
+const top=(f,n)=>WT.partners[f].filter(p=>p.iso).slice(0,n),pe=top("exp",8),pi=top("imp",8),pm=Math.max(...pe.concat(pi).map(p=>p.v));
+const col=(arr,c,t)=>'<div class="wtcol"><p class="wth">'+t+'</p>'+arr.map(p=>'<div class="wtrow"><span>'+p.n+'</span><div class="wtb"><i style="width:'+(p.v/pm*100)+'%;background:'+c+'"></i></div><b>£'+Math.round(p.v)+'m</b></div>').join("")+'</div>';
+document.getElementById("wtpart").innerHTML='<div class="wtcols">'+col(pe,"#B23B26","Exports to")+col(pi,"#2F78A8","Imports from")+'</div>';
+const NM={"Live animals other than animals of division 03":"Live animals","Miscellaneous edible products & preparations":"Other food preparations","Feeding stuff for animals (not including unmilled cereals)":"Animal feed","Coffee, tea, cocoa, spices & manufactures thereof":"Coffee, tea, cocoa and spices","Sugars, sugar preparations & honey":"Sugar and honey","Fish & crustaceans, molluscs & aquatic invertebrates & preparations thereof":"Fish and seafood","Dairy products & birds' eggs":"Dairy and eggs","Meat & meat preparations":"Meat","Cereals & cereal preparations":"Cereals and bakery","Vegetables & fruit":"Fruit and vegetables","Beverages":"Drinks"};
+const CODE={"00":"Live animals","01":"Meat","02":"Dairy and eggs","03":"Fish and seafood","04":"Cereals and bakery","05":"Fruit and vegetables","06":"Sugar and honey","07":"Coffee, tea, cocoa and spices","08":"Animal feed","09":"Other food preparations","11":"Drinks"};
+const cats=WT.cats.filter(c=>c["exp"+L]+c["imp"+L]>1).sort((a,b)=>(b["exp"+L]+b["imp"+L])-(a["exp"+L]+a["imp"+L])),cm=Math.max(...cats.map(c=>Math.max(c["exp"+L],c["imp"+L])));
+document.getElementById("wtcleg").innerHTML='<i style="background:#2F78A8"></i>Imports (left) <i style="background:#B23B26"></i>Exports (right)';
+document.getElementById("wtcats").innerHTML=cats.map(c=>'<div class="bfly"><b class="l">£'+Math.round(c["imp"+L])+'m</b><div class="bl"><i style="width:'+(c["imp"+L]/cm*100)+'%"></i></div><span>'+(CODE[c.code]||NM[c.n]||c.n)+'</span><div class="br"><i style="width:'+(c["exp"+L]/cm*100)+'%"></i></div><b>£'+Math.round(c["exp"+L])+'m</b></div>').join("");
+})();

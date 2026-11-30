@@ -6,8 +6,8 @@
 <title>UK food risk: where our food comes from and what's at risk | Greener Edge open data</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../shared/ge.css?v=20261111b">
-<link rel="stylesheet" href="../assets/css/food.css?v=20261111b">
+<link rel="stylesheet" href="../shared/ge.css?v=20261130a">
+<link rel="stylesheet" href="../assets/css/food.css?v=20261130a">
 <meta name="description" content="Where the UK's food imports come from, and the water stress, drought, flooding, warming and deforestation risks they carry. A free open data tool from Greener Edge Sustainability.">
 </head>
 <body>
@@ -153,6 +153,17 @@
 <svg id="hist" viewBox="0 0 760 280" width="100%" role="img" aria-label="Line chart of Welsh farming since 1867"></svg></div>
 <p class="note">Some years are missing, for example 2020, when the survey was disrupted. Poultry wasn't counted consistently before the 1920s. Cattle figures since 2006 come from the Cattle Tracing System.</p>
 </section>
+<section id="s-wt" aria-labelledby="wt">
+<h3 id="wt" class="h3s">Wales in the world: food and drink trade</h3>
+<div class="cap"><p><b>What this shows:</b> the value of food and drink that businesses in Wales export and import, from HMRC's regional trade statistics, with where it goes, where it comes from, and the climate risks where Wales's imports come from.</p><p><b>Why it matters:</b> Welsh food and drink exports hit a record in 2025, and Wales imports almost as much again. Both sides depend on a small number of nearby markets, and around a third of the imports come from water-stressed countries.</p></div>
+<div class="minifacts" id="wtfacts"></div>
+<div class="wtgrid"><div><h4 class="tbh">Exports and imports, 2019 to 2025</h4><svg id="wtline" viewBox="0 0 520 260" role="img" aria-label="Line chart of Wales food and drink exports and imports, 2019 to 2025"></svg><div class="legend" id="wtlleg"></div></div>
+<div><h4 class="tbh">Main partners, 2025</h4><div id="wtpart"></div></div></div>
+<h4 class="tbh">What Wales trades, 2025</h4>
+<div class="legend" id="wtcleg"></div>
+<div id="wtcats"></div>
+<p class="note">HMRC assigns trade to Wales by where businesses employ staff, not where goods are made or where they cross the border, so some trade by firms with Welsh sites is counted and some Welsh-made goods are not. Partner countries are as HMRC records them; imports from trading hubs such as Belgium and the Netherlands often contain food grown elsewhere, so the risk figures are likely an underestimate. Food and drink means SITC sections 0 and 1, excluding tobacco; Welsh Government's "meat and meat products" combines meat with live animals. 2025 figures may be revised.</p>
+</section>
 <section id="s-cm" aria-labelledby="cm">
 <h3 id="cm" class="h3s">What Wales grows, and what the UK buys in</h3>
 <p class="sub">Welsh farming is built on grass, livestock, milk and eggs. The UK's most climate-exposed imports are the foods that use the least Welsh land: two-thirds of imported fruit and nuts, and 61% of vegetables, come from water-stressed countries. Wales can't grow citrus or cocoa, but the gap raises a fair question about what more could be grown closer to home.</p>
@@ -243,6 +254,7 @@
 <li><b>Warming:</b> World Bank Climate Change Knowledge Portal, CMIP6 0.25-degree projections, change in annual mean temperature (median of the model ensemble), downloaded 2 October 2026. Open Database License.</li>
 <li><b>Deforestation:</b> Singh, Persson, Croft, Kastner and West (2026), Commodity-driven deforestation, associated carbon emissions and trade 2001-2023, physical trade model, version 2.1, doi.org/10.5281/zenodo.18953516. CC BY.</li>
 <li><b>Wales:</b> Welsh Government, Survey of agriculture and horticulture: June 2025, including the historical series from 1867. Open Government Licence v3.0.</li>
+<li><b>Wales food and drink trade:</b> HM Revenue and Customs, UK Regional Trade in Goods Statistics, custom table for Wales, 2019 to 2025, downloaded 30 November 2026. Open Government Licence v3.0.</li>
 <li><b>How food travels:</b> HM Revenue and Customs, Overseas Trade Statistics bulk import data sets, 2025 (mode of transport at the UK border, net mass). Open Government Licence v3.0.</li>
 <li><b>Transport emission factors:</b> Department for Energy Security and Net Zero, Greenhouse gas reporting: conversion factors 2026 (flat file, version 1.2), Freighting goods. Open Government Licence v3.0.</li>
 <li><b>Boundaries:</b> Natural Earth (public domain).</li>
@@ -265,8 +277,8 @@
 <div><p class="gfb">Open data tools</p><ul><li><a href="../emissions/">Wales emissions</a></li><li><a href="../commercial-epc/">Commercial EPC</a></li><li><a href="../uk-food-imports/">UK food risk</a></li><li><a href="../supply-chain-checker/">Supply chain checker</a></li><li><a href="../methods/">Methods, sources and licences</a></li></ul></div>
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="../shared/ge.js?v=20261111b"></script>
-<script src="../assets/js/load.js?v=20261111b"></script>
-<script>runPage({FD:"../data/food.json?v=20261111b",WG:"../data/world-map.json?v=20261111b",GLOBE:"../data/globe.json?v=20261111b",FB:"../data/food-balance.json?v=20261111b",A:"../data/farming.json?v=20261111b",FU:"../data/food-uses.json?v=20261111b",TM:"../data/transport-modes.json?v=20261111b",TE:"../data/transport-emissions.json?v=20261111b"},"../assets/js/food.js?v=20261111b")</script>
+<script src="../shared/ge.js?v=20261130a"></script>
+<script src="../assets/js/load.js?v=20261130a"></script>
+<script>runPage({FD:"../data/food.json?v=20261130a",WG:"../data/world-map.json?v=20261130a",GLOBE:"../data/globe.json?v=20261130a",FB:"../data/food-balance.json?v=20261130a",A:"../data/farming.json?v=20261130a",FU:"../data/food-uses.json?v=20261130a",TM:"../data/transport-modes.json?v=20261130a",TE:"../data/transport-emissions.json?v=20261130a",WT:"../data/wales-trade.json?v=20261130a"},"../assets/js/food.js?v=20261130a")</script>
 </body>
 </html>
